@@ -5,7 +5,7 @@ import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import FormInput from "@/components/ui/FormInput";
 import PlaceSearch from "@/components/ui/PlaceSearch";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import { TOURNAMENT_RULES } from "@/constants/tournament.constants";
 import { listGrounds, replaceGrounds } from "@/services/tournament.service";
 
@@ -47,7 +47,7 @@ const GroundsEditor = ({ tournamentId }) => {
     if (res.ok) setRows(toRows(res.data));
   };
 
-  if (!rows) return <Skeleton className="h-40 w-full rounded-xl" />;
+  if (!rows) return <SectionLoader className="min-h-40" />;
 
   return (
     <Card

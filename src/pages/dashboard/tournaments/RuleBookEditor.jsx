@@ -5,7 +5,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import FormInput from "@/components/ui/FormInput";
 import Select from "@/components/ui/Select";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import Textarea from "@/components/ui/Textarea";
 import { RULE_LIMITS } from "@/constants/rule.constants";
 import { listRules } from "@/services/rule.service";
@@ -86,7 +86,7 @@ const RuleBookEditor = ({ tournamentId }) => {
     if (res.ok) setRows(res.data.map(toRow));
   };
 
-  if (!rows) return <Skeleton className="h-60 w-full rounded-xl" />;
+  if (!rows) return <SectionLoader className="min-h-60" />;
 
   return (
     <div className="flex flex-col gap-6">

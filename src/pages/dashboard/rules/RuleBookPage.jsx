@@ -7,7 +7,7 @@ import FormInput from "@/components/ui/FormInput";
 import Modal from "@/components/ui/Modal";
 import PageHeader from "@/components/ui/PageHeader";
 import Select from "@/components/ui/Select";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import Switch from "@/components/ui/Switch";
 import Textarea from "@/components/ui/Textarea";
 import useForm from "@/hooks/useForm";
@@ -125,7 +125,7 @@ const RuleBookPage = () => {
         }
       />
       {!rules ? (
-        <Skeleton className="h-64 w-full rounded-xl" />
+        <SectionLoader className="min-h-64" />
       ) : (
         <div className="grid gap-4">
           {RULE_CATEGORY_OPTIONS.map(({ value, label }) => {

@@ -6,7 +6,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import {
   STREAM_STATUS,
   STREAM_STATUS_BADGE,
@@ -57,7 +57,7 @@ const StreamsManager = ({ tournament }) => {
     };
   }, [tournament.slug, reloadCount]);
 
-  if (!data) return <Skeleton className="h-48 w-full rounded-2xl" />;
+  if (!data) return <SectionLoader className="min-h-48" />;
   if (!data.isEnabled)
     return (
       <EmptyState

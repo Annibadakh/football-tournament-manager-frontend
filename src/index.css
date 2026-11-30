@@ -112,3 +112,128 @@
     @apply outline-2 outline-offset-2 outline-brand-500 dark:outline-brand-400;
   }
 }
+
+/* ---------- Maidaan brand loaders (BrandLoader): G lap, B juggle, A kick-off ---------- */
+/* G: the ball rolls one lap round the centre circle, pauses at the top, repeats */
+.ml-lap .ml-orbit {
+  transform-origin: 256px 256px;
+  animation: ml-orbit 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.ml-lap .ml-on-circle {
+  transform: translateY(-42px);
+}
+/* 1224deg = 17 turns of the 72deg pentagon pattern, so each restart is seamless */
+.ml-lap .ml-roll {
+  transform-origin: 256px 148px;
+  animation: ml-roll 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.ml-lap .ml-trail {
+  fill: none;
+  stroke: #f28c28;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 943;
+  stroke-dashoffset: 943;
+  transform-origin: 256px 256px;
+  transform: rotate(-90deg);
+  animation: ml-trail 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes ml-orbit {
+  0% {
+    transform: rotate(0);
+  }
+  78%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ml-roll {
+  0% {
+    transform: rotate(0);
+  }
+  78%,
+  100% {
+    transform: rotate(1224deg);
+  }
+}
+@keyframes ml-trail {
+  0% {
+    stroke-dashoffset: 943;
+    opacity: 0.95;
+  }
+  78% {
+    stroke-dashoffset: 0;
+    opacity: 0.95;
+  }
+  96% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 943;
+    opacity: 0;
+  }
+}
+
+/* B: the ball juggles on the M; the centre circle ripples on each touch */
+.ml-juggle .ml-ball {
+  transform-origin: 256px 192px;
+  animation: ml-bounce 0.9s cubic-bezier(0.33, 0, 0.66, 1) infinite;
+}
+.ml-juggle .ml-spin {
+  transform-origin: 256px 148px;
+  animation: ml-spin 0.9s linear infinite;
+}
+.ml-juggle .ml-ripple {
+  transform-origin: 256px 256px;
+  animation: ml-ripple 0.9s ease-out infinite;
+}
+@keyframes ml-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  12% {
+    transform: translateY(-10px) scale(1);
+  }
+  50% {
+    transform: translateY(-120px) scale(0.96, 1.04);
+  }
+  88% {
+    transform: translateY(-10px) scale(1);
+  }
+}
+@keyframes ml-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ml-ripple {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* Calm fallback for people who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  .ml-loader * {
+    animation: none !important;
+  }
+  .ml-lap .ml-trail {
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+  .ml-loader {
+    animation: ml-calm 1.6s ease-in-out infinite;
+  }
+  @keyframes ml-calm {
+    50% {
+      opacity: 0.6;
+    }
+  }
+}

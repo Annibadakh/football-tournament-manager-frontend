@@ -7,7 +7,7 @@ import Card from "@/components/ui/Card";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import Select from "@/components/ui/Select";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import Switch from "@/components/ui/Switch";
 import {
   GROUP_FORMATS,
@@ -70,7 +70,7 @@ const FixturesManager = ({ tournament, onTournamentSaved }) => {
         description="Set the format (league, knockout or groups) in the Details tab."
       />
     );
-  if (!data) return <Skeleton className="h-64 w-full rounded-2xl" />;
+  if (!data) return <SectionLoader className="min-h-64" />;
 
   const { matches, groups, grounds } = data;
   const readyTeams = groups.eligibleTeams;

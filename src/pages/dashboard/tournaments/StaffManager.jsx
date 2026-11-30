@@ -7,7 +7,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import { STAFF_ROLE, STAFF_ROLE_LABEL, STAFF_STATUS, TEAM_RULES } from "@/constants/team.constants";
 import { listStaff, removeStaff } from "@/services/team.service";
 
@@ -46,7 +46,7 @@ const StaffManager = ({ tournament }) => {
         </Button>
       }
     >
-      {!staff && <Skeleton className="h-24 w-full rounded-xl" />}
+      {!staff && <SectionLoader className="min-h-24" />}
       {staff?.length === 0 && (
         <EmptyState
           title="No staff yet"

@@ -5,7 +5,7 @@ import PaymentStatusBadge from "@/components/payment/PaymentStatusBadge";
 import ReceiptActions from "@/components/payment/ReceiptActions";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import { PAYMENT_STATUS, paymentMethodLabel } from "@/constants/payment.constants";
 import { TEAM_STATUS } from "@/constants/team.constants";
 import * as paymentService from "@/services/payment.service";
@@ -87,7 +87,7 @@ const PaymentCard = ({ team, isCaptain, isManager, onTeamChanged, onRecordOfflin
     setIsPaying(false);
   };
 
-  if (!info) return <Skeleton className="h-40 w-full rounded-2xl" />;
+  if (!info) return <SectionLoader className="min-h-40" />;
   const { charges, payments } = info;
   // Nothing to pay and nothing paid (free entry, or a request that never got approved)
   if (payments.length === 0 && !(charges && isAwaiting)) return null;

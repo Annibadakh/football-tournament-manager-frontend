@@ -1,8 +1,9 @@
-import Spinner from "@/components/ui/Spinner";
+import BrandLoader from "@/components/ui/BrandLoader";
 
+// Whole-page / route loading: the ball rolls a lap round the centre circle
 const PageLoader = ({ label = "Loading..." }) => (
-  <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-brand-600 dark:text-brand-400">
-    <Spinner size="lg" label={label} />
+  <div className="flex min-h-[40vh] flex-col items-center justify-center gap-4">
+    <BrandLoader variant="lap" size={72} label={label} />
     <p className="text-sm text-fg-muted">{label}</p>
   </div>
 );

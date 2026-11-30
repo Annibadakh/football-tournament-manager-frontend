@@ -11,6 +11,7 @@ import FormInput from "@/components/ui/FormInput";
 import Modal from "@/components/ui/Modal";
 import PageHeader from "@/components/ui/PageHeader";
 import PageLoader from "@/components/ui/PageLoader";
+import SectionLoader from "@/components/ui/SectionLoader";
 import SearchInput from "@/components/ui/SearchInput";
 import Select from "@/components/ui/Select";
 import Skeleton from "@/components/ui/Skeleton";
@@ -267,6 +268,9 @@ const ComponentShowcasePage = () => {
         </div>
         <div className="w-full">
           <PageLoader label="Loading tournament..." />
+        </div>
+        <div className="w-full sm:w-64">
+          <SectionLoader />
         </div>
       </Section>
 

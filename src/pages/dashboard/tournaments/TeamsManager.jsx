@@ -12,7 +12,7 @@ import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
 import Select from "@/components/ui/Select";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import { buildPath, ROUTES } from "@/constants/routes.constants";
 import { paymentMethodLabel } from "@/constants/payment.constants";
 import { REVIEW_DECISION, TEAM_STATUS, TEAM_STATUS_OPTIONS } from "@/constants/team.constants";
@@ -75,7 +75,7 @@ const TeamsManager = ({ tournament }) => {
         onChange={(_, value) => setStatus(value)}
         className="mb-3 w-full sm:w-56"
       />
-      {!teams && <Skeleton className="h-32 w-full rounded-xl" />}
+      {!teams && <SectionLoader className="min-h-32" />}
       {teams?.length === 0 && (
         <EmptyState
           title="No teams yet"

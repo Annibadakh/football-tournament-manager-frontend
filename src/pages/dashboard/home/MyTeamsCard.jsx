@@ -5,7 +5,7 @@ import TeamStatusBadge from "@/components/team/TeamStatusBadge";
 import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
 import EmptyState from "@/components/ui/EmptyState";
-import Skeleton from "@/components/ui/Skeleton";
+import SectionLoader from "@/components/ui/SectionLoader";
 import { buildPath, ROUTES } from "@/constants/routes.constants";
 import { MEMBER_STATUS } from "@/constants/team.constants";
 import { listMyTeams } from "@/services/team.service";
@@ -23,7 +23,7 @@ const MyTeamsCard = ({ reloadKey }) => {
 
   return (
     <Card title="My teams">
-      {!memberships && <Skeleton className="h-20 w-full rounded-xl" />}
+      {!memberships && <SectionLoader className="min-h-20" />}
       {activeMemberships?.length === 0 && (
         <EmptyState
           icon={Users}
