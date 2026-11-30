@@ -9,6 +9,7 @@ import Card from "@/components/ui/Card";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import EmptyState from "@/components/ui/EmptyState";
 import PageLoader from "@/components/ui/PageLoader";
+import { APP_TIMEZONE } from "@/constants/common.constants";
 import { buildPath, ROUTES } from "@/constants/routes.constants";
 import {
   CARD_NOTICE_REASON,
@@ -283,7 +284,7 @@ const ScorerConsole = ({ initial, onReload }) => {
         <ol className="mt-2 flex flex-col gap-1 text-xs text-fg-muted">
           {logs.map((log) => (
             <li key={log.id}>
-              {new Date(log.createdAt).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })} ·{" "}
+              {new Date(log.createdAt).toLocaleTimeString("en-IN", { timeZone: APP_TIMEZONE })} ·{" "}
               {log.actor?.fullName}: {LOG_TEXT[log.action]?.(log.payload ?? {}) ?? log.action}
             </li>
           ))}

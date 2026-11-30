@@ -7,31 +7,39 @@ import { ACCOUNT_ROLE } from "@/constants/user.constants";
 import AuthLayout from "@/layouts/AuthLayout";
 import DashboardLayout from "@/layouts/DashboardLayout";
 import PublicLayout from "@/layouts/PublicLayout";
-import AcceptInvitePage from "@/pages/auth/AcceptInvitePage";
-import ForgotPasswordPage from "@/pages/auth/ForgotPasswordPage";
-import LoginPage from "@/pages/auth/LoginPage";
-import SignupPage from "@/pages/auth/SignupPage";
-import VerifyAccountPage from "@/pages/auth/VerifyAccountPage";
-import DashboardHomePage from "@/pages/dashboard/home/DashboardHomePage";
-import ProfilePage from "@/pages/dashboard/profile/ProfilePage";
-import RuleBookPage from "@/pages/dashboard/rules/RuleBookPage";
-import ManageTournamentsPage from "@/pages/dashboard/tournaments/ManageTournamentsPage";
-import TournamentEditorPage from "@/pages/dashboard/tournaments/TournamentEditorPage";
-import SecurityPage from "@/pages/dashboard/security/SecurityPage";
-import UsersPage from "@/pages/dashboard/users/UsersPage";
 import NotFoundPage from "@/pages/errors/NotFoundPage";
-import UnauthorizedPage from "@/pages/errors/UnauthorizedPage";
-import HomePage from "@/pages/public/home/HomePage";
-import TeamPage from "@/pages/public/team/TeamPage";
-import MatchPage from "@/pages/public/match/MatchPage";
-import PlayerProfilePage from "@/pages/public/players/PlayerProfilePage";
-import PlayersPage from "@/pages/public/players/PlayersPage";
-import ScorerConsolePage from "@/pages/dashboard/matches/ScorerConsolePage";
-import StreamsPage from "@/pages/dashboard/streams/StreamsPage";
-import TournamentDetailsPage from "@/pages/public/tournament-details/TournamentDetailsPage";
-import TournamentsPage from "@/pages/public/tournaments/TournamentsPage";
 import GuestOnlyRoute from "@/routes/GuestOnlyRoute";
 import RoleRoute from "@/routes/RoleRoute";
+
+// Pages load on demand: visitors download only the part of the app they open
+const AcceptInvitePage = lazy(() => import("@/pages/auth/AcceptInvitePage"));
+const ForgotPasswordPage = lazy(() => import("@/pages/auth/ForgotPasswordPage"));
+const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
+const SignupPage = lazy(() => import("@/pages/auth/SignupPage"));
+const VerifyAccountPage = lazy(() => import("@/pages/auth/VerifyAccountPage"));
+const DashboardHomePage = lazy(() => import("@/pages/dashboard/home/DashboardHomePage"));
+const ProfilePage = lazy(() => import("@/pages/dashboard/profile/ProfilePage"));
+const RuleBookPage = lazy(() => import("@/pages/dashboard/rules/RuleBookPage"));
+const ManageTournamentsPage = lazy(
+  () => import("@/pages/dashboard/tournaments/ManageTournamentsPage"),
+);
+const TournamentEditorPage = lazy(
+  () => import("@/pages/dashboard/tournaments/TournamentEditorPage"),
+);
+const SecurityPage = lazy(() => import("@/pages/dashboard/security/SecurityPage"));
+const UsersPage = lazy(() => import("@/pages/dashboard/users/UsersPage"));
+const UnauthorizedPage = lazy(() => import("@/pages/errors/UnauthorizedPage"));
+const HomePage = lazy(() => import("@/pages/public/home/HomePage"));
+const TeamPage = lazy(() => import("@/pages/public/team/TeamPage"));
+const MatchPage = lazy(() => import("@/pages/public/match/MatchPage"));
+const PlayerProfilePage = lazy(() => import("@/pages/public/players/PlayerProfilePage"));
+const PlayersPage = lazy(() => import("@/pages/public/players/PlayersPage"));
+const ScorerConsolePage = lazy(() => import("@/pages/dashboard/matches/ScorerConsolePage"));
+const StreamsPage = lazy(() => import("@/pages/dashboard/streams/StreamsPage"));
+const TournamentDetailsPage = lazy(
+  () => import("@/pages/public/tournament-details/TournamentDetailsPage"),
+);
+const TournamentsPage = lazy(() => import("@/pages/public/tournaments/TournamentsPage"));
 
 // import.meta.env.DEV is read directly (not via config/env) so Vite can drop dev pages from production builds
 const ComponentShowcasePage = import.meta.env.DEV
