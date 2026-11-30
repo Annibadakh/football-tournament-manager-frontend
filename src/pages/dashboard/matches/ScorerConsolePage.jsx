@@ -1,7 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { AlertTriangle, ExternalLink, Flag, RotateCcw, Timer, Trophy, XCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  ExternalLink,
+  Flag,
+  History,
+  RotateCcw,
+  Timer,
+  Trophy,
+  XCircle,
+} from "lucide-react";
 import EventTimeline from "@/components/match/EventTimeline";
 import LiveScoreboard from "@/components/match/LiveScoreboard";
 import Button from "@/components/ui/Button";
@@ -11,6 +20,7 @@ import EmptyState from "@/components/ui/EmptyState";
 import PageLoader from "@/components/ui/PageLoader";
 import { APP_TIMEZONE } from "@/constants/common.constants";
 import { buildPath, ROUTES } from "@/constants/routes.constants";
+import { TOURNAMENT_STATUS } from "@/constants/tournament.constants";
 import {
   CARD_NOTICE_REASON,
   MATCH_EVENT_TYPE,
@@ -25,6 +35,7 @@ import useMatchClock from "@/hooks/useMatchClock";
 import * as matchService from "@/services/match.service";
 import AwardMatchModal from "@/pages/dashboard/matches/AwardMatchModal";
 import EventModal from "@/pages/dashboard/matches/EventModal";
+import ReopenResultModal from "@/pages/dashboard/matches/ReopenResultModal";
 import ResultModal from "@/pages/dashboard/matches/ResultModal";
 
 const EVENT_BUTTONS = [
@@ -42,6 +53,7 @@ const LOG_TEXT = {
     `Result declared ${payload.score}${payload.winner ? ` · ${payload.winner} won` : ""}`,
   walkover: (payload) => `${payload.type} awarded to ${payload.winner}`,
   cancelled: () => "Match cancelled",
+  result_reopened: (payload) => `Result reopened (was ${payload.previousScore}): ${payload.reason}`,
 };
 
 const noticeText = (notice) =>
@@ -51,7 +63,7 @@ const noticeText = (notice) =>
 
 // Mobile-first console for the organizer and the tournament's scorers
 const ScorerConsole = ({ initial, onReload }) => {
-  const { squads, canManage } = initial;
+  const { squads, canManage, canReopen } = initial;
   const [logs, setLogs] = useState(initial.logs);
   const [match, replaceMatch] = useLiveMatch(initial.match.id, initial.match);
   const clock = useMatchClock(match.status === MATCH_STATUS.LIVE ? match : null);
@@ -277,6 +289,27 @@ const ScorerConsole = ({ initial, onReload }) => {
         </div>
       )}
 
+      {canReopen &&
+        isOver &&
+        match.status !== MATCH_STATUS.CANCELLED &&
+        ![TOURNAMENT_STATUS.COMPLETED, TOURNAMENT_STATUS.CANCELLED].includes(
+          match.tournament.status,
+        ) && (
+          <div className="flex flex-col gap-1 rounded-xl border border-dashed border-line p-3">
+            <p className="text-sm text-fg-muted">
+              Admin: wrong score or winner? Reopen to correct it.
+            </p>
+            <Button
+              variant="outline"
+              className="self-start"
+              onClick={() => setModal({ type: "reopen" })}
+              startIcon={<History className="size-4" />}
+            >
+              Reopen result
+            </Button>
+          </div>
+        )}
+
       <details className="rounded-xl border border-line bg-surface p-3">
         <summary className="cursor-pointer text-sm font-semibold text-fg">
           Match log ({logs.length})
@@ -312,6 +345,16 @@ const ScorerConsole = ({ initial, onReload }) => {
           squads={squads}
           onClose={() => setModal(null)}
           onDeclared={() => {
+            setModal(null);
+            onReload();
+          }}
+        />
+      )}
+      {modal?.type === "reopen" && (
+        <ReopenResultModal
+          match={match}
+          onClose={() => setModal(null)}
+          onReopened={() => {
             setModal(null);
             onReload();
           }}

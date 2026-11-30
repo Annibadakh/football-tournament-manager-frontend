@@ -67,6 +67,9 @@ export const declareResult = (matchId, data) =>
 export const awardMatch = (matchId, data) =>
   request({ method: "post", url: `/matches/${matchId}/walkover`, data });
 
+export const reopenResult = (matchId, reason) =>
+  request({ method: "post", url: `/matches/${matchId}/reopen`, data: { reason } });
+
 export const cancelMatch = (matchId) =>
   request({ method: "post", url: `/matches/${matchId}/cancellation` });
 
