@@ -12,16 +12,24 @@
     <title>Maidaan</title>
     <style>
       /* First-open splash (loader A: the M draws itself, then the ball drops in).
-         Plain HTML/CSS so it shows before the app's JavaScript arrives; React replaces it. */
+         Plain HTML/CSS so it shows before the app's JavaScript arrives. */
       html {
-        background: #f4f7f5;
+        background: #f5f7f6;
       }
-      html.dark {
+      html.dark,
+      html.dark .splash {
         background: #0b1f17;
+      }
+      .splash.is-leaving {
+        opacity: 0;
+        pointer-events: none;
       }
       .splash {
         position: fixed;
         inset: 0;
+        z-index: 2147483647;
+        background: #f5f7f6;
+        transition: opacity 0.3s ease;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -117,46 +125,46 @@
     </script>
   </head>
   <body>
-    <div id="root">
-      <div class="splash" role="status" aria-label="Loading Maidaan">
-        <svg viewBox="0 0 512 512" aria-hidden="true">
-          <rect width="512" height="512" rx="116" fill="#0F7B3F" />
-          <g class="pitch">
-            <line
-              x1="256"
-              y1="40"
-              x2="256"
-              y2="472"
-              stroke="#fff"
-              stroke-opacity="0.14"
-              stroke-width="8"
-            />
-            <circle
-              cx="256"
-              cy="256"
-              r="150"
-              fill="none"
-              stroke="#fff"
-              stroke-opacity="0.14"
-              stroke-width="8"
-            />
-          </g>
-          <path
-            class="m"
-            d="M124 388 V140 L256 300 L388 140 V388"
+    <div id="root"></div>
+    <!-- Covers the app until the first page is ready and has shown for at least 3 s (see src/utils/splash.js) -->
+    <div id="splash" class="splash" role="status" aria-label="Loading Maidaan">
+      <svg viewBox="0 0 512 512" aria-hidden="true">
+        <rect width="512" height="512" rx="116" fill="#0F7B3F" />
+        <g class="pitch">
+          <line
+            x1="256"
+            y1="40"
+            x2="256"
+            y2="472"
+            stroke="#fff"
+            stroke-opacity="0.14"
+            stroke-width="8"
+          />
+          <circle
+            cx="256"
+            cy="256"
+            r="150"
             fill="none"
             stroke="#fff"
-            stroke-width="60"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            pathLength="100"
+            stroke-opacity="0.14"
+            stroke-width="8"
           />
-          <g class="ball">
-            <circle cx="256" cy="148" r="44" fill="#F28C28" />
-            <path d="M256 124 l20 14 -8 24 h-24 l-8 -24 z" fill="#0B1F17" opacity="0.85" />
-          </g>
-        </svg>
-      </div>
+        </g>
+        <path
+          class="m"
+          d="M124 388 V140 L256 300 L388 140 V388"
+          fill="none"
+          stroke="#fff"
+          stroke-width="60"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          pathLength="100"
+        />
+        <g class="ball">
+          <circle cx="256" cy="148" r="44" fill="#F28C28" />
+          <path d="M256 124 l20 14 -8 24 h-24 l-8 -24 z" fill="#0B1F17" opacity="0.85" />
+        </g>
+      </svg>
     </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
