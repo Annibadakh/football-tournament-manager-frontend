@@ -10,22 +10,9 @@
     <meta name="theme-color" content="#0F7B3F" />
     <link rel="icon" type="image/svg+xml" href="/maidaan-icon.svg" />
     <title>Maidaan</title>
-    <link
-      rel="preload"
-      href="/fonts/baloo-2-latin-800-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <style>
       /* First-open splash (loader A: the M draws itself, then the ball drops in).
          Plain HTML/CSS so it shows before the app's JavaScript arrives; React replaces it. */
-      @font-face {
-        font-family: "Baloo 2";
-        font-weight: 800;
-        font-display: block;
-        src: url("/fonts/baloo-2-latin-800-normal.woff2") format("woff2");
-      }
       html {
         background: #f4f7f5;
       }
@@ -38,25 +25,12 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 14px;
       }
       .splash svg {
         width: 72px;
         height: 72px;
         flex-shrink: 0;
         overflow: visible;
-      }
-      .splash-word {
-        font:
-          800 44px/1 "Baloo 2",
-          system-ui,
-          sans-serif;
-        letter-spacing: -0.5px;
-        color: #0b1f17;
-        white-space: nowrap;
-      }
-      html.dark .splash-word {
-        color: #e8f1ec;
       }
       .splash .m {
         stroke-dasharray: 100;
@@ -117,15 +91,6 @@
         }
         100% {
           opacity: 0;
-        }
-      }
-      @media (max-width: 360px) {
-        .splash-word {
-          font-size: 36px;
-        }
-        .splash svg {
-          width: 60px;
-          height: 60px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -191,9 +156,6 @@
             <path d="M256 124 l20 14 -8 24 h-24 l-8 -24 z" fill="#0B1F17" opacity="0.85" />
           </g>
         </svg>
-        <span class="splash-word" aria-hidden="true"
-          >Maid<span style="color: #f28c28">aa</span>n</span
-        >
       </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>
