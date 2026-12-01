@@ -96,6 +96,9 @@ Every screen composes these instead of re-styling raw HTML elements.
 
 On phones the dashboard header hides the theme switch (like the public header); it's in the account menu instead.
 
+## Home components (`components/home`)
+`LocationChooser` ("Near Kopargaon ▾": cities that have tournaments, "Use my location", All India; remembered on the device by `useHomeLocation`, which starts from a signed-in player's profile city), `PosterCarousel` (scroll-snap swipe, arrows, dots, 6 s auto-advance that pauses on hover/focus/hidden tab/reduced motion; image above the text on phones, text over the image on larger screens), `AnnouncementStrip`, `FeedSection` (title, "Within 50 km of …" / "across India", horizontal row, See all), `FeedTournamentCard` (Live / Registration open badges, distance, champion), `FeedPlayerCard`, `SponsoredCard` (labelled Sponsored, opens the API click counter in a new tab with `rel="sponsored noopener"`, reports one impression when half visible), `CmsLink` (app pages in-app, other sites in a new tab). Admin: `pages/dashboard/cms` (Home content list, form with `TargetPicker`, ad report).
+
 ## App install & offline (PWA)
 `vite-plugin-pwa` builds the manifest (name, Maidaan green, `public/icons/*`: 192/512, maskable 512, Apple touch icon) and a service worker that precaches the app shell (about 1 MB). Fonts, the error-monitoring SDK and the photo compressor are cached on first use. **API responses are never cached.** `src/pwa.js` registers it in production builds and shows "A new version of Maidaan is ready → Reload" instead of switching silently. `OfflineBanner` (fixed, bottom) shows while offline; `LoadFailedState` (Try again) replaces "nothing found" when a list fails to load. `InstallAppButton` (footer and account menu) appears when the browser offers installation (`useInstallPrompt`); on iPhone people use Share → Add to Home Screen.
 

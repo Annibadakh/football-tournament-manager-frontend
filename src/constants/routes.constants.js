@@ -21,6 +21,7 @@ export const ROUTES = Object.freeze({
   MANAGE_TOURNAMENTS: "/dashboard/tournaments",
   MANAGE_TOURNAMENT: "/dashboard/tournaments/:tournamentId",
   RULE_BOOK: "/dashboard/rules",
+  HOME_CONTENT: "/dashboard/home-content",
   UNAUTHORIZED: "/unauthorized",
   DEV_COMPONENTS: "/dev/components",
   DEV_DASHBOARD: "/dev/dashboard",

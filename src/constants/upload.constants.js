@@ -3,6 +3,7 @@ export const UPLOAD_PURPOSE = Object.freeze({
   PROFILE_PHOTO: 1,
   TOURNAMENT_LOGO: 2,
   TOURNAMENT_BANNER: 3,
+  CMS_IMAGE: 4,
 });
 
 export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp";

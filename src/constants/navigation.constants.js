@@ -1,6 +1,7 @@
 import {
   Bell,
   BookOpenCheck,
+  Megaphone,
   LayoutDashboard,
   ShieldCheck,
   Trophy,
@@ -29,6 +30,12 @@ export const DASHBOARD_NAV_ITEMS = Object.freeze([
     to: ROUTES.RULE_BOOK,
     label: "Rule book",
     icon: BookOpenCheck,
+    roles: [ACCOUNT_ROLE.SUPERADMIN, ACCOUNT_ROLE.ADMIN],
+  },
+  {
+    to: ROUTES.HOME_CONTENT,
+    label: "Home content",
+    icon: Megaphone,
     roles: [ACCOUNT_ROLE.SUPERADMIN, ACCOUNT_ROLE.ADMIN],
   },
   { to: ROUTES.NOTIFICATIONS, label: "Notifications", icon: Bell },

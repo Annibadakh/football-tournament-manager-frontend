@@ -28,7 +28,8 @@ const ImageUploadField = ({
     event.target.value = "";
     if (!file) return;
     const key = await uploadImage(file);
-    if (key) onUploaded(key);
+    // The file is passed too, so callers can preview it before saving
+    if (key) onUploaded(key, file);
   };
 
   return (

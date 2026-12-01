@@ -21,6 +21,7 @@ const DashboardHomePage = lazy(() => import("@/pages/dashboard/home/DashboardHom
 const ProfilePage = lazy(() => import("@/pages/dashboard/profile/ProfilePage"));
 const NotificationsPage = lazy(() => import("@/pages/dashboard/notifications/NotificationsPage"));
 const RuleBookPage = lazy(() => import("@/pages/dashboard/rules/RuleBookPage"));
+const HomeContentPage = lazy(() => import("@/pages/dashboard/cms/HomeContentPage"));
 const ManageTournamentsPage = lazy(
   () => import("@/pages/dashboard/tournaments/ManageTournamentsPage"),
 );
@@ -95,6 +96,7 @@ const AppRoutes = () => (
           <Route element={<RoleRoute allowedRoles={STAFF_ADMIN_ROLES} />}>
             <Route path={ROUTES.USERS} element={<UsersPage />} />
             <Route path={ROUTES.RULE_BOOK} element={<RuleBookPage />} />
+            <Route path={ROUTES.HOME_CONTENT} element={<HomeContentPage />} />
           </Route>
           <Route element={<RoleRoute allowedRoles={TOURNAMENT_MANAGER_ROLES} />}>
             <Route path={ROUTES.MANAGE_TOURNAMENTS} element={<ManageTournamentsPage />} />
