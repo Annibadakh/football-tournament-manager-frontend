@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Users } from "lucide-react";
 import Avatar from "@/components/ui/Avatar";
 import EmptyState from "@/components/ui/EmptyState";
+import LoadFailedState from "@/components/ui/LoadFailedState";
 import Pagination from "@/components/ui/Pagination";
 import PlaceSearch from "@/components/ui/PlaceSearch";
 import SearchInput from "@/components/ui/SearchInput";
@@ -55,7 +56,11 @@ const PlayersPage = () => {
       { errorToast: false },
     ).then((res) => {
       if (isCurrent)
-        setResult(res.ok ? { items: res.data, total: res.meta.total } : { items: [], total: 0 });
+        setResult(
+          res.ok
+            ? { items: res.data, total: res.meta.total }
+            : { items: [], total: 0, failed: true },
+        );
     });
     return () => {
       isCurrent = false;
@@ -104,7 +109,16 @@ const PlayersPage = () => {
           ))}
         </div>
       )}
-      {result?.items.length === 0 && (
+      {result?.failed && (
+        <LoadFailedState
+          what="players"
+          onRetry={() => {
+            setResult(null);
+            setFilters((current) => ({ ...current }));
+          }}
+        />
+      )}
+      {result && !result.failed && result.items.length === 0 && (
         <EmptyState
           icon={Users}
           title="No players found"

@@ -1,3 +1,4 @@
+import InstallAppButton from "@/components/layout/InstallAppButton";
 import { APP_NAME, SOCIAL_LINKS } from "@/constants/common.constants";
 
 const Footer = () => (
@@ -6,7 +7,8 @@ const Footer = () => (
       <p>
         © {new Date().getFullYear()} {APP_NAME}
       </p>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
+        <InstallAppButton className="font-semibold text-link hover:underline" />
         <a
           href={SOCIAL_LINKS.INSTAGRAM}
           target="_blank"

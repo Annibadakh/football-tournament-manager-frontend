@@ -11,6 +11,7 @@ import "@/index.css";
 import App from "@/App";
 import { hideSplashWhenReady } from "@/utils/splash";
 import { initMonitoring, setMonitoringUser } from "@/utils/monitoring";
+import { registerServiceWorker } from "@/pwa";
 import store from "@/store";
 
 createRoot(document.getElementById("root")).render(
@@ -20,6 +21,9 @@ createRoot(document.getElementById("root")).render(
 );
 
 hideSplashWhenReady();
+
+// Installable app + offline shell (production builds only)
+if (import.meta.env.PROD) registerServiceWorker();
 
 // Error monitoring: loads after the first render; reports carry only the signed-in user's id
 initMonitoring();

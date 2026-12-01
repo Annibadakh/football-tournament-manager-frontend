@@ -96,4 +96,10 @@ Every screen composes these instead of re-styling raw HTML elements.
 
 On phones the dashboard header hides the theme switch (like the public header); it's in the account menu instead.
 
+## App install & offline (PWA)
+`vite-plugin-pwa` builds the manifest (name, Maidaan green, `public/icons/*`: 192/512, maskable 512, Apple touch icon) and a service worker that precaches the app shell (about 1 MB). Fonts, the error-monitoring SDK and the photo compressor are cached on first use. **API responses are never cached.** `src/pwa.js` registers it in production builds and shows "A new version of Maidaan is ready → Reload" instead of switching silently. `OfflineBanner` (fixed, bottom) shows while offline; `LoadFailedState` (Try again) replaces "nothing found" when a list fails to load. `InstallAppButton` (footer and account menu) appears when the browser offers installation (`useInstallPrompt`); on iPhone people use Share → Add to Home Screen.
+
+## Error monitoring
+`utils/monitoring.js`: loads `@sentry/react` only when `VITE_SENTRY_DSN` is set; `reportError()` (used by `ErrorBoundary`), user = public id only; query strings, invite tokens and console breadcrumbs are stripped.
+
 More components will be added as features need them. Update this file when one is added or its API changes.

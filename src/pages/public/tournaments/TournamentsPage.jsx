@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import TournamentCard from "@/components/tournament/TournamentCard";
 import Button from "@/components/ui/Button";
 import EmptyState from "@/components/ui/EmptyState";
+import LoadFailedState from "@/components/ui/LoadFailedState";
 import Pagination from "@/components/ui/Pagination";
 import SearchInput from "@/components/ui/SearchInput";
 import Select from "@/components/ui/Select";
@@ -54,14 +55,22 @@ const TournamentsPage = () => {
     }),
     [page, search, filters, near],
   );
-  const queryKey = JSON.stringify(params);
+  // Bumped by "Try again" so the same query loads again
+  const [attempt, setAttempt] = useState(0);
+  const queryKey = JSON.stringify({ ...params, attempt });
   const isLoading = result.queryKey !== queryKey;
 
   useEffect(() => {
     const controller = new AbortController();
-    listTournaments(JSON.parse(queryKey), { signal: controller.signal }).then((res) => {
+    const { attempt: _attempt, ...query } = JSON.parse(queryKey);
+    listTournaments(query, { signal: controller.signal, errorToast: false }).then((res) => {
       if (!res.cancelled)
-        setResult({ items: res.ok ? res.data : [], total: res.meta?.total ?? 0, queryKey });
+        setResult({
+          items: res.ok ? res.data : [],
+          total: res.meta?.total ?? 0,
+          failed: !res.ok,
+          queryKey,
+        });
     });
     return () => controller.abort();
   }, [queryKey]);
@@ -174,7 +183,10 @@ const TournamentsPage = () => {
           ))}
         </div>
       )}
-      {!isLoading && result.items.length === 0 && (
+      {!isLoading && result.failed && (
+        <LoadFailedState what="tournaments" onRetry={() => setAttempt((value) => value + 1)} />
+      )}
+      {!isLoading && !result.failed && result.items.length === 0 && (
         <EmptyState
           icon={Trophy}
           title="No tournaments found"

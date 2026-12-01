@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Bell, LayoutDashboard, LogOut, ShieldCheck, UserRound } from "lucide-react";
 import ThemeToggle from "@/components/layout/ThemeToggle";
+import InstallAppButton from "@/components/layout/InstallAppButton";
 import Avatar from "@/components/ui/Avatar";
 import { ROUTES } from "@/constants/routes.constants";
 import { ACCOUNT_ROLE_LABEL } from "@/constants/user.constants";
@@ -83,6 +84,7 @@ const UserMenu = () => {
               {label}
             </Link>
           ))}
+          <InstallAppButton className={itemClass} onDone={() => setIsOpen(false)} />
           {/* Headers hide the theme switch on phones */}
           <div className="flex items-center justify-between gap-2 px-3 py-2 sm:hidden">
             <span className="text-sm text-fg">Theme</span>

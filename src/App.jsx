@@ -1,6 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import AppToaster from "@/components/layout/AppToaster";
+import OfflineBanner from "@/components/layout/OfflineBanner";
 import SessionBootstrap from "@/components/layout/SessionBootstrap";
 import NotificationBridge from "@/components/notification/NotificationBridge";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
@@ -22,6 +23,7 @@ const App = () => (
         </SessionBootstrap>
       </ErrorBoundary>
       <AppToaster />
+      <OfflineBanner />
     </ThemeProvider>
   </Provider>
 );
