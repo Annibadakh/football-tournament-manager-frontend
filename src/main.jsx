@@ -10,6 +10,8 @@ import "@fontsource/baloo-2/800.css";
 import "@/index.css";
 import App from "@/App";
 import { hideSplashWhenReady } from "@/utils/splash";
+import { initMonitoring, setMonitoringUser } from "@/utils/monitoring";
+import store from "@/store";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -18,3 +20,11 @@ createRoot(document.getElementById("root")).render(
 );
 
 hideSplashWhenReady();
+
+// Error monitoring: loads after the first render; reports carry only the signed-in user's id
+initMonitoring();
+let monitoredUserId;
+store.subscribe(() => {
+  const userId = store.getState().auth.user?.id ?? null;
+  if (userId !== monitoredUserId) setMonitoringUser((monitoredUserId = userId));
+});

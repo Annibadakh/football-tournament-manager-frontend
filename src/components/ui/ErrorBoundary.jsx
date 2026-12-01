@@ -1,6 +1,7 @@
 import { Component } from "react";
 import { TriangleAlert } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { reportError } from "@/utils/monitoring";
 
 // Catches render crashes so one broken screen doesn't blank the whole app
 class ErrorBoundary extends Component {
@@ -14,8 +15,8 @@ class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // TODO: report to error monitoring (Sentry) in Phase 8
     console.error("Render error", error, info.componentStack);
+    reportError(error, { componentStack: info.componentStack });
   }
 
   render() {
