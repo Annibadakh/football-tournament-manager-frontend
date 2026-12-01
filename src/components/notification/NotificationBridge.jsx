@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "sonner";
 import { getUnreadCount } from "@/services/notification.service";
-import { connectRealtime, SOCKET_EVENT } from "@/services/realtime";
+import { getSocket, reconnectSocket, SOCKET_EVENT } from "@/services/realtime";
 import { selectCurrentUser, selectIsVerified } from "@/store/slices/authSlice";
 import { notificationReceived, setUnreadCount } from "@/store/slices/notificationSlice";
 
@@ -20,16 +20,15 @@ const NotificationBridge = () => {
   const userId = isVerified ? user?.id : null;
 
   useEffect(() => {
+    // Log in / log out: the shared socket reconnects so the server sees who it is
+    reconnectSocket();
     if (!userId) return undefined;
     let isActive = true;
     const refreshCount = async () => {
       const res = await getUnreadCount();
       if (isActive && res.ok) dispatch(setUnreadCount(res.data.unreadCount));
     };
-
-    const socket = connectRealtime();
-    socket.on("connect", refreshCount);
-    socket.on(SOCKET_EVENT.NOTIFICATION, ({ notification }) => {
+    const handleNotification = ({ notification }) => {
       dispatch(notificationReceived(notification));
       toast(notification.title, {
         description: notification.body ?? undefined,
@@ -37,7 +36,11 @@ const NotificationBridge = () => {
           ? { label: "View", onClick: () => navigate(notification.link) }
           : undefined,
       });
-    });
+    };
+
+    const socket = getSocket();
+    socket.on("connect", refreshCount);
+    socket.on(SOCKET_EVENT.NOTIFICATION, handleNotification);
     const handleVisibility = () => document.visibilityState === "visible" && refreshCount();
     document.addEventListener("visibilitychange", handleVisibility);
     refreshCount();
@@ -45,7 +48,8 @@ const NotificationBridge = () => {
     return () => {
       isActive = false;
       document.removeEventListener("visibilitychange", handleVisibility);
-      socket.disconnect();
+      socket.off("connect", refreshCount);
+      socket.off(SOCKET_EVENT.NOTIFICATION, handleNotification);
     };
   }, [userId, dispatch, navigate]);
 

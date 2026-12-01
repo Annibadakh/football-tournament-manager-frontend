@@ -145,3 +145,5 @@ export const CARD_NOTICE_REASON = Object.freeze({
 });
 
 export const LIVE_POLL_MS = 10000;
+// Safety poll while instant updates (Socket.IO) are connected
+export const LIVE_POLL_CONNECTED_MS = 60000;

@@ -92,6 +92,8 @@ Every screen composes these instead of re-styling raw HTML elements.
 ## Notification components (`components/notification`)
 `NotificationBridge` (mounted once inside the router: opens the Socket.IO connection for a verified user, puts pushes in the `notifications` store slice with a toast, and re-reads the unread count on (re)connect and when the tab becomes visible), `NotificationBell` (header bell with an unread badge (99+) and a dropdown of the newest 8, "Mark all as read", "See all"; full width under the header on phones), `NotificationItem` (icon per type, title, body, relative time, unread dot). Hooks: `useNotificationFeed` (API list + newer pushes + local read state) and `useOpenNotification` (marks read once, then follows the link). The `/dashboard/notifications` page has All / Unread tabs, "Load older" paging and the **Email me about** switches.
 
+`services/realtime.js` holds the one shared Socket.IO connection (`getSocket`, opened on first use; visitors connect without a token). `useLiveMatch` watches scheduled and live matches over it (`match:watch` → instant `match:update`), applies only newer versions, and falls back to polling (10 s without the socket, 60 s with it). It returns `[match, replace, isInstant]`.
+
 On phones the dashboard header hides the theme switch (like the public header); it's in the account menu instead.
 
 More components will be added as features need them. Update this file when one is added or its API changes.

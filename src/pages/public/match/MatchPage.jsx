@@ -17,8 +17,8 @@ import { getMatch } from "@/services/match.service";
 import { formatKickoff } from "@/utils/match";
 
 const MatchView = ({ initial }) => {
-  // Refreshes every 10 s while the match is live
-  const [match] = useLiveMatch(initial.id, initial);
+  // Instant updates over Socket.IO, with polling as the fallback
+  const [match, , isInstant] = useLiveMatch(initial.id, initial);
   const isLive = match.status === MATCH_STATUS.LIVE;
   const stageLine = [
     match.roundName,
@@ -70,8 +70,8 @@ const MatchView = ({ initial }) => {
           </div>
           {isLive && (
             <p className="inline-flex items-center gap-1.5 text-xs text-fg-muted">
-              <Radio className="size-3.5 text-live" aria-hidden="true" /> Live: updates every few
-              seconds
+              <Radio className="size-3.5 text-live" aria-hidden="true" />
+              {isInstant ? "Live: updates instantly" : "Live: updates every few seconds"}
             </p>
           )}
           {match.potm && (
