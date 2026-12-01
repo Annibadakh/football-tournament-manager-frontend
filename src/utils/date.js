@@ -12,6 +12,19 @@ export const formatDate = (value, pattern = DATE_FORMATS.DATE) => {
 
 export const formatTime = (value) => formatDate(value, DATE_FORMATS.TIME);
 
+// "just now", "5 min ago", "3 h ago", "yesterday", then a date (for notification lists)
+export const formatRelativeTime = (value, now = new Date()) => {
+  const date = toDate(value);
+  if (!value || !isValid(date)) return "";
+  const minutes = Math.floor((now - date) / 60000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} h ago`;
+  if (hours < 48) return "yesterday";
+  return formatDate(date, now.getFullYear() === date.getFullYear() ? "dd MMM" : DATE_FORMATS.DATE);
+};
+
 export const formatDateTime = (value) => formatDate(value, DATE_FORMATS.DATE_TIME);
 
 // Public pages show age instead of date of birth

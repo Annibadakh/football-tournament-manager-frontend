@@ -26,7 +26,7 @@ const MemberHome = ({ user }) => {
   const doneCount = checklist.filter((item) => item.isDone).length;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
       <ScoringMatchesCard />
       <StreamingTournamentsCard />
       <InvitationsCard onResponded={() => setTeamsReloadKey((key) => key + 1)} />
@@ -58,7 +58,7 @@ const MemberHome = ({ user }) => {
 };
 
 const AdminHome = () => (
-  <div className="grid gap-6 sm:grid-cols-2">
+  <div className="grid gap-6 sm:grid-cols-2 [&>*]:min-w-0">
     <Card title="User management" subtitle="Create admins and organizers, block accounts">
       <Link
         to={ROUTES.USERS}
@@ -81,7 +81,7 @@ const AdminHome = () => (
 );
 
 const OrganizerHome = () => (
-  <div className="grid gap-6 lg:grid-cols-2">
+  <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
     <ScoringMatchesCard />
     <Card
       title="Your tournaments"

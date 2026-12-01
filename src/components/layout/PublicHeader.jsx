@@ -4,6 +4,7 @@ import { Trophy, Users } from "lucide-react";
 import Logo from "@/components/layout/Logo";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import UserMenu from "@/components/layout/UserMenu";
+import NotificationBell from "@/components/notification/NotificationBell";
 import { ROUTES } from "@/constants/routes.constants";
 import { selectIsAuthenticated, selectIsSessionReady } from "@/store/slices/authSlice";
 
@@ -42,11 +43,16 @@ const PublicHeader = () => {
           </NavLink>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
-          {/* Phones follow the system theme here; the toggle is also in the dashboard and auth pages */}
+          {/* On phones the theme switch is in the account menu (and on the auth pages) */}
           <div className="hidden sm:block">
             <ThemeToggle />
           </div>
-          {isSessionReady && isAuthenticated && <UserMenu />}
+          {isSessionReady && isAuthenticated && (
+            <>
+              <NotificationBell />
+              <UserMenu />
+            </>
+          )}
           {isSessionReady && !isAuthenticated && (
             <>
               <Link

@@ -3,6 +3,7 @@ import { Outlet } from "react-router-dom";
 import { useSelector } from "react-redux";
 import DashboardHeader from "@/components/layout/DashboardHeader";
 import UserMenu from "@/components/layout/UserMenu";
+import NotificationBell from "@/components/notification/NotificationBell";
 import { DASHBOARD_NAV_ITEMS } from "@/constants/navigation.constants";
 import Sidebar from "@/components/layout/Sidebar";
 import { selectCurrentUser } from "@/store/slices/authSlice";
@@ -16,7 +17,12 @@ const DashboardLayout = ({ navItems = DASHBOARD_NAV_ITEMS }) => {
     <div className="flex min-h-dvh flex-col">
       <DashboardHeader
         onToggleSidebar={() => setIsSidebarOpen((open) => !open)}
-        rightSlot={<UserMenu />}
+        rightSlot={
+          <>
+            <NotificationBell />
+            <UserMenu />
+          </>
+        }
       />
       <div className="flex flex-1">
         <Sidebar

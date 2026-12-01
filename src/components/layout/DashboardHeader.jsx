@@ -14,8 +14,11 @@ const DashboardHeader = ({ onToggleSidebar, rightSlot = null }) => (
       <Menu className="size-5" />
     </button>
     <Logo size="sm" to={ROUTES.DASHBOARD} />
-    <div className="ml-auto flex items-center gap-3">
-      <ThemeToggle />
+    <div className="ml-auto flex items-center gap-1.5 sm:gap-3">
+      {/* On phones the theme switch lives in the account menu, so the header never overflows */}
+      <div className="hidden sm:block">
+        <ThemeToggle />
+      </div>
       {rightSlot}
     </div>
   </header>

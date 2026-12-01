@@ -19,6 +19,7 @@ const SignupPage = lazy(() => import("@/pages/auth/SignupPage"));
 const VerifyAccountPage = lazy(() => import("@/pages/auth/VerifyAccountPage"));
 const DashboardHomePage = lazy(() => import("@/pages/dashboard/home/DashboardHomePage"));
 const ProfilePage = lazy(() => import("@/pages/dashboard/profile/ProfilePage"));
+const NotificationsPage = lazy(() => import("@/pages/dashboard/notifications/NotificationsPage"));
 const RuleBookPage = lazy(() => import("@/pages/dashboard/rules/RuleBookPage"));
 const ManageTournamentsPage = lazy(
   () => import("@/pages/dashboard/tournaments/ManageTournamentsPage"),
@@ -87,6 +88,7 @@ const AppRoutes = () => (
         <Route path={ROUTES.DASHBOARD} element={<DashboardLayout />}>
           <Route index element={<DashboardHomePage />} />
           <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+          <Route path={ROUTES.NOTIFICATIONS} element={<NotificationsPage />} />
           <Route path={ROUTES.SECURITY} element={<SecurityPage />} />
           <Route path={ROUTES.MATCH_CONSOLE} element={<ScorerConsolePage />} />
           <Route path={ROUTES.STREAMS} element={<StreamsPage />} />

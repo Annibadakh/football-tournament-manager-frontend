@@ -7,7 +7,7 @@ Copy `.env.example` to `.env`:
 
 | Variable | Example | Notes |
 |---|---|---|
-| `VITE_API_URL` | `http://localhost:5000/api/v1` | Backend URL **including** `/api/v1`. Must match the backend `PORT`. Production: `https://api.maidaanapp.live/api/v1`. Baked in at build time, so rebuild after changing it |
+| `VITE_API_URL` | `http://localhost:5000/api/v1` | Backend URL **including** `/api/v1`. Must match the backend `PORT`. Production: `https://api.maidaanapp.live/api/v1`. Baked in at build time, so rebuild after changing it. Live notifications (Socket.IO) connect to the same host without `/api/v1` |
 
 The frontend has no other secrets:
 - Google Places goes through the backend.

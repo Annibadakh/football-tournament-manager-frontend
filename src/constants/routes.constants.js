@@ -15,6 +15,7 @@ export const ROUTES = Object.freeze({
   INVITE: "/invites/:token",
   DASHBOARD: "/dashboard",
   PROFILE: "/dashboard/profile",
+  NOTIFICATIONS: "/dashboard/notifications",
   SECURITY: "/dashboard/security",
   USERS: "/dashboard/users",
   MANAGE_TOURNAMENTS: "/dashboard/tournaments",

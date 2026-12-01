@@ -2,6 +2,7 @@ import { BrowserRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import AppToaster from "@/components/layout/AppToaster";
 import SessionBootstrap from "@/components/layout/SessionBootstrap";
+import NotificationBridge from "@/components/notification/NotificationBridge";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
 import ThemeProvider from "@/context/ThemeProvider";
 import AppRoutes from "@/routes/AppRoutes";
@@ -15,6 +16,7 @@ const App = () => (
       <ErrorBoundary>
         <SessionBootstrap>
           <BrowserRouter>
+            <NotificationBridge />
             <AppRoutes />
           </BrowserRouter>
         </SessionBootstrap>
