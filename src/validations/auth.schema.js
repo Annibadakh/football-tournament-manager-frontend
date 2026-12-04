@@ -13,9 +13,21 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required"),
 });
 
+// The checkbox must be ticked: consent is recorded with the account
+export const acceptTermsField = z.literal(true, {
+  error: "Please accept the terms and privacy policy to continue",
+});
+
 export const signupSchema = withPasswordConfirmation(
-  z.object({ fullName: fullNameField, email: emailField, password: passwordField }),
+  z.object({
+    fullName: fullNameField,
+    email: emailField,
+    password: passwordField,
+    acceptTerms: acceptTermsField,
+  }),
 );
+
+export const twoFactorSchema = z.object({ otp: otpField, rememberDevice: z.boolean() });
 
 export const verifyAccountSchema = z.object({ otp: otpField, phone: phoneField });
 
@@ -27,5 +39,10 @@ export const resetPasswordSchema = withPasswordConfirmation(
 );
 
 export const acceptInviteSchema = withPasswordConfirmation(
-  z.object({ fullName: fullNameField, password: passwordField, phone: phoneField }),
+  z.object({
+    fullName: fullNameField,
+    password: passwordField,
+    phone: phoneField,
+    acceptTerms: acceptTermsField,
+  }),
 );

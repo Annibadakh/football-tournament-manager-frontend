@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import InstallAppButton from "@/components/layout/InstallAppButton";
+import { ROUTES } from "@/constants/routes.constants";
 import { APP_NAME, SOCIAL_LINKS } from "@/constants/common.constants";
 
 const Footer = () => (
@@ -9,6 +11,12 @@ const Footer = () => (
       </p>
       <div className="flex flex-wrap gap-4">
         <InstallAppButton className="font-semibold text-link hover:underline" />
+        <Link to={ROUTES.PRIVACY} className="hover:text-link">
+          Privacy
+        </Link>
+        <Link to={ROUTES.TERMS} className="hover:text-link">
+          Terms
+        </Link>
         <a
           href={SOCIAL_LINKS.INSTAGRAM}
           target="_blank"

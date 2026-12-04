@@ -28,6 +28,7 @@ export const ERROR_CODES = Object.freeze({
   NOT_FOUND: "NOT_FOUND",
   CONFLICT: "CONFLICT",
   RATE_LIMITED: "RATE_LIMITED",
+  ACCOUNT_LOCKED: "ACCOUNT_LOCKED",
   SERVICE_UNAVAILABLE: "SERVICE_UNAVAILABLE",
   INTERNAL_ERROR: "INTERNAL_ERROR",
   NETWORK_ERROR: "NETWORK_ERROR",
@@ -47,3 +48,6 @@ export const SOCIAL_LINKS = Object.freeze({
   INSTAGRAM: "https://instagram.com/maidaan.baller",
   YOUTUBE: "https://youtube.com/@maidaan.baller",
 });
+
+// Privacy questions, data requests and grievances (named in the privacy policy)
+export const CONTACT_EMAIL = "maidaan.app@gmail.com";

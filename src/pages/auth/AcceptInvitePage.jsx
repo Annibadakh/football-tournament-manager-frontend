@@ -5,6 +5,7 @@ import { LinkIcon, UserRound } from "lucide-react";
 import AuthCard from "@/components/layout/AuthCard";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
+import TermsConsentField from "@/components/legal/TermsConsentField";
 import EmptyState from "@/components/ui/EmptyState";
 import FormInput from "@/components/ui/FormInput";
 import PageLoader from "@/components/ui/PageLoader";
@@ -52,12 +53,23 @@ const destinationAfterAccept = (invite) =>
 const AccountSetupForm = ({ token, invite }) => {
   const navigate = useNavigate();
   const { values, errors, isSubmitting, handleChange, handleSubmit } = useForm(
-    { fullName: invite.fullName, password: "", confirmPassword: "", phone: "" },
+    {
+      fullName: invite.fullName,
+      password: "",
+      confirmPassword: "",
+      phone: "",
+      acceptTerms: false,
+    },
     acceptInviteSchema,
   );
 
-  const onSubmit = handleSubmit(async ({ fullName, password, phone }) => {
-    const res = await inviteService.acceptInvite(token, { fullName, password, phone });
+  const onSubmit = handleSubmit(async ({ fullName, password, phone, acceptTerms }) => {
+    const res = await inviteService.acceptInvite(token, {
+      fullName,
+      password,
+      phone,
+      acceptTerms,
+    });
     if (!res.ok) return res;
     startSession(res.data);
     navigate(destinationAfterAccept(invite), { replace: true });
@@ -96,6 +108,11 @@ const AccountSetupForm = ({ token, invite }) => {
         value={values.confirmPassword}
         onChange={handleChange}
         error={errors.confirmPassword}
+      />
+      <TermsConsentField
+        checked={values.acceptTerms}
+        onChange={handleChange}
+        error={errors.acceptTerms}
       />
       <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
         {invite.type === INVITE_TYPE.ACCOUNT_SETUP

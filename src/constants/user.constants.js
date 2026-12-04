@@ -18,6 +18,7 @@ export const ACCOUNT_STATUS = Object.freeze({
   PENDING_VERIFICATION: 2,
   VERIFIED: 3,
   BLOCKED: 4,
+  DELETED: 5,
 });
 
 export const ACCOUNT_STATUS_LABEL = Object.freeze({
@@ -25,6 +26,7 @@ export const ACCOUNT_STATUS_LABEL = Object.freeze({
   [ACCOUNT_STATUS.PENDING_VERIFICATION]: "Unverified",
   [ACCOUNT_STATUS.VERIFIED]: "Verified",
   [ACCOUNT_STATUS.BLOCKED]: "Blocked",
+  [ACCOUNT_STATUS.DELETED]: "Deleted",
 });
 
 export const ACCOUNT_STATUS_BADGE = Object.freeze({
@@ -32,6 +34,7 @@ export const ACCOUNT_STATUS_BADGE = Object.freeze({
   [ACCOUNT_STATUS.PENDING_VERIFICATION]: "warning",
   [ACCOUNT_STATUS.VERIFIED]: "brand",
   [ACCOUNT_STATUS.BLOCKED]: "danger",
+  [ACCOUNT_STATUS.DELETED]: "neutral",
 });
 
 export const GENDER = Object.freeze({
@@ -68,3 +71,37 @@ export const USER_RULES = Object.freeze({
 export const PHONE_PREFIX = "+91";
 
 export const PASSWORD_HINT = `${USER_RULES.PASSWORD_MIN}+ characters with at least one letter and one number`;
+
+// Version of the privacy policy + terms the user accepts; raise it (with the backend) when they change
+export const TERMS_VERSION = 1;
+export const TERMS_UPDATED_ON = "4 December 2026";
+
+// Admin roles sign in with a password and an emailed code
+export const TWO_FACTOR_ROLES = Object.freeze([
+  ACCOUNT_ROLE.SUPERADMIN,
+  ACCOUNT_ROLE.ADMIN,
+  ACCOUNT_ROLE.ORGANIZER,
+]);
+
+export const DELETION_REQUEST_STATUS = Object.freeze({
+  PENDING: 1,
+  COMPLETED: 2,
+  REJECTED: 3,
+  CANCELLED: 4,
+});
+
+export const DELETION_REQUEST_STATUS_LABEL = Object.freeze({
+  [DELETION_REQUEST_STATUS.PENDING]: "Waiting for review",
+  [DELETION_REQUEST_STATUS.COMPLETED]: "Deleted",
+  [DELETION_REQUEST_STATUS.REJECTED]: "Rejected",
+  [DELETION_REQUEST_STATUS.CANCELLED]: "Cancelled",
+});
+
+export const DELETION_REQUEST_STATUS_BADGE = Object.freeze({
+  [DELETION_REQUEST_STATUS.PENDING]: "warning",
+  [DELETION_REQUEST_STATUS.COMPLETED]: "neutral",
+  [DELETION_REQUEST_STATUS.REJECTED]: "danger",
+  [DELETION_REQUEST_STATUS.CANCELLED]: "neutral",
+});
+
+export const DELETION_REQUEST_RULES = Object.freeze({ REASON_MAX: 500, NOTE_MAX: 500 });

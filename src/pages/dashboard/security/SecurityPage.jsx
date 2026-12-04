@@ -7,6 +7,7 @@ import Card from "@/components/ui/Card";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import FormInput from "@/components/ui/FormInput";
 import PageHeader from "@/components/ui/PageHeader";
+import DeleteAccountCard from "@/pages/dashboard/security/DeleteAccountCard";
 import useForm from "@/hooks/useForm";
 import { ROUTES } from "@/constants/routes.constants";
 import { PASSWORD_HINT } from "@/constants/user.constants";
@@ -96,7 +97,7 @@ const SessionsCard = () => {
   return (
     <Card
       title="Signed-in devices"
-      subtitle="Lost a phone or used a shared computer? Sign out everywhere."
+      subtitle="Lost a phone or used a shared computer? Sign out everywhere (this also forgets devices remembered for the sign-in code)."
     >
       <Button
         variant="danger"
@@ -120,10 +121,11 @@ const SessionsCard = () => {
 
 const SecurityPage = () => (
   <>
-    <PageHeader title="Security" subtitle="Password and signed-in devices" />
+    <PageHeader title="Security" subtitle="Password, signed-in devices and your account" />
     <div className="flex max-w-3xl flex-col gap-6">
       <ChangePasswordCard />
       <SessionsCard />
+      <DeleteAccountCard />
     </div>
   </>
 );

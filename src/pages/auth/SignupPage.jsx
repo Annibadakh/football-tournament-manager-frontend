@@ -3,6 +3,7 @@ import { Mail, UserRound } from "lucide-react";
 import AuthCard from "@/components/layout/AuthCard";
 import Button from "@/components/ui/Button";
 import FormInput from "@/components/ui/FormInput";
+import TermsConsentField from "@/components/legal/TermsConsentField";
 import useForm from "@/hooks/useForm";
 import { ROUTES } from "@/constants/routes.constants";
 import * as authService from "@/services/auth.service";
@@ -10,7 +11,13 @@ import { startSession } from "@/services/session";
 import { signupSchema } from "@/validations/auth.schema";
 import { PASSWORD_HINT } from "@/constants/user.constants";
 
-const INITIAL_VALUES = { fullName: "", email: "", password: "", confirmPassword: "" };
+const INITIAL_VALUES = {
+  fullName: "",
+  email: "",
+  password: "",
+  confirmPassword: "",
+  acceptTerms: false,
+};
 
 const SignupPage = () => {
   const navigate = useNavigate();
@@ -19,8 +26,8 @@ const SignupPage = () => {
     signupSchema,
   );
 
-  const onSubmit = handleSubmit(async ({ fullName, email, password }) => {
-    const res = await authService.register({ fullName, email, password });
+  const onSubmit = handleSubmit(async ({ fullName, email, password, acceptTerms }) => {
+    const res = await authService.register({ fullName, email, password, acceptTerms });
     if (!res.ok) return res;
     startSession(res.data);
     navigate(ROUTES.VERIFY_ACCOUNT, { replace: true });
@@ -82,6 +89,11 @@ const SignupPage = () => {
           value={values.confirmPassword}
           onChange={handleChange}
           error={errors.confirmPassword}
+        />
+        <TermsConsentField
+          checked={values.acceptTerms}
+          onChange={handleChange}
+          error={errors.acceptTerms}
         />
         <Button type="submit" size="lg" fullWidth loading={isSubmitting}>
           Create account

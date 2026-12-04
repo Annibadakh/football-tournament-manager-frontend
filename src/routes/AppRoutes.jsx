@@ -30,6 +30,12 @@ const TournamentEditorPage = lazy(
 );
 const SecurityPage = lazy(() => import("@/pages/dashboard/security/SecurityPage"));
 const UsersPage = lazy(() => import("@/pages/dashboard/users/UsersPage"));
+const DeletionRequestsPage = lazy(
+  () => import("@/pages/dashboard/deletion-requests/DeletionRequestsPage"),
+);
+const AuditLogPage = lazy(() => import("@/pages/dashboard/audit-log/AuditLogPage"));
+const PrivacyPage = lazy(() => import("@/pages/public/legal/PrivacyPage"));
+const TermsPage = lazy(() => import("@/pages/public/legal/TermsPage"));
 const UnauthorizedPage = lazy(() => import("@/pages/errors/UnauthorizedPage"));
 const HomePage = lazy(() => import("@/pages/public/home/HomePage"));
 const TeamPage = lazy(() => import("@/pages/public/team/TeamPage"));
@@ -65,6 +71,8 @@ const AppRoutes = () => (
         <Route path={ROUTES.MATCH} element={<MatchPage />} />
         <Route path={ROUTES.PLAYERS} element={<PlayersPage />} />
         <Route path={ROUTES.PLAYER} element={<PlayerProfilePage />} />
+        <Route path={ROUTES.PRIVACY} element={<PrivacyPage />} />
+        <Route path={ROUTES.TERMS} element={<TermsPage />} />
         <Route path={ROUTES.UNAUTHORIZED} element={<UnauthorizedPage />} />
         {ComponentShowcasePage && (
           <Route path={ROUTES.DEV_COMPONENTS} element={<ComponentShowcasePage />} />
@@ -97,6 +105,10 @@ const AppRoutes = () => (
             <Route path={ROUTES.USERS} element={<UsersPage />} />
             <Route path={ROUTES.RULE_BOOK} element={<RuleBookPage />} />
             <Route path={ROUTES.HOME_CONTENT} element={<HomeContentPage />} />
+            <Route path={ROUTES.DELETION_REQUESTS} element={<DeletionRequestsPage />} />
+          </Route>
+          <Route element={<RoleRoute allowedRoles={[ACCOUNT_ROLE.SUPERADMIN]} />}>
+            <Route path={ROUTES.AUDIT_LOG} element={<AuditLogPage />} />
           </Route>
           <Route element={<RoleRoute allowedRoles={TOURNAMENT_MANAGER_ROLES} />}>
             <Route path={ROUTES.MANAGE_TOURNAMENTS} element={<ManageTournamentsPage />} />

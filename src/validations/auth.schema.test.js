@@ -1,4 +1,9 @@
-import { signupSchema, verifyAccountSchema } from "@/validations/auth.schema";
+import {
+  acceptInviteSchema,
+  signupSchema,
+  twoFactorSchema,
+  verifyAccountSchema,
+} from "@/validations/auth.schema";
 import { validateWithSchema } from "@/utils/form";
 
 describe("auth schemas", () => {
@@ -8,6 +13,7 @@ describe("auth schemas", () => {
       email: "A@B.com",
       password: "Pass1234",
       confirmPassword: "Pass12345",
+      acceptTerms: true,
     });
     expect(result.errors).toEqual({ confirmPassword: "Passwords don't match" });
   });
@@ -21,6 +27,40 @@ describe("auth schemas", () => {
     ).toEqual({
       otp: "Enter the 6-digit code",
       phone: "Enter a valid 10-digit mobile number",
+    });
+  });
+
+  it("requires the terms checkbox on sign-up and account setup", () => {
+    const signup = {
+      fullName: "Aniket B",
+      email: "a@b.com",
+      password: "Pass1234",
+      confirmPassword: "Pass1234",
+    };
+    const message = "Please accept the terms and privacy policy to continue";
+    expect(validateWithSchema(signupSchema, { ...signup, acceptTerms: false }).errors).toEqual({
+      acceptTerms: message,
+    });
+    expect(validateWithSchema(signupSchema, { ...signup, acceptTerms: true }).isValid).toBe(true);
+    expect(
+      validateWithSchema(acceptInviteSchema, {
+        fullName: "Guest Player",
+        password: "Pass1234",
+        confirmPassword: "Pass1234",
+        phone: "9876543210",
+        acceptTerms: false,
+      }).errors,
+    ).toEqual({ acceptTerms: message });
+  });
+
+  it("checks the 2-step sign-in code", () => {
+    expect(
+      validateWithSchema(twoFactorSchema, { otp: "123456", rememberDevice: true }).isValid,
+    ).toBe(true);
+    expect(
+      validateWithSchema(twoFactorSchema, { otp: "12a", rememberDevice: false }).errors,
+    ).toEqual({
+      otp: "Enter the 6-digit code",
     });
   });
 });

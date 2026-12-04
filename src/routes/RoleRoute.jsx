@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
+import TermsGate from "@/components/legal/TermsGate";
 import PageLoader from "@/components/ui/PageLoader";
 import { ROUTES } from "@/constants/routes.constants";
 import {
@@ -23,6 +24,8 @@ const RoleRoute = ({ allowedRoles, requireVerified = true }) => {
   if (!isSessionReady) return <PageLoader label="Checking your session..." />;
   if (!isAuthenticated) return <Navigate to={ROUTES.LOGIN} replace state={{ from: location }} />;
   if (requireVerified && !isVerified) return <Navigate to={ROUTES.VERIFY_ACCOUNT} replace />;
+  // Accounts from before consent was recorded, or after the terms changed, accept them first
+  if (requireVerified && user.hasAcceptedTerms === false) return <TermsGate />;
   if (allowedRoles && !allowedRoles.includes(user.accountRole)) {
     return <Navigate to={ROUTES.UNAUTHORIZED} replace />;
   }

@@ -53,4 +53,16 @@ describe("RoleRoute", () => {
     renderAt({ user: member });
     expect(screen.getByText("Dashboard")).toBeInTheDocument();
   });
+
+  it("asks for the current terms before the dashboard", () => {
+    renderAt({ user: { ...member, hasAcceptedTerms: false } });
+    expect(screen.getByText("We've updated our terms")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "I agree, continue" })).toBeInTheDocument();
+    expect(screen.queryByText("Dashboard")).not.toBeInTheDocument();
+  });
+
+  it("lets accounts that accepted the terms through", () => {
+    renderAt({ user: { ...member, hasAcceptedTerms: true } });
+    expect(screen.getByText("Dashboard")).toBeInTheDocument();
+  });
 });

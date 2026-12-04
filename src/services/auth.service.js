@@ -5,7 +5,15 @@ const authRequest = (config, options) => request({ ...config, skipAuthRefresh: t
 
 export const register = (data) => authRequest({ method: "post", url: "/auth/register", data });
 
-export const login = (data) => authRequest({ method: "post", url: "/auth/login", data });
+export const login = (data, options) =>
+  authRequest({ method: "post", url: "/auth/login", data }, options);
+
+// Second sign-in step for admin roles: the code emailed after the password
+export const completeTwoFactor = (data) =>
+  authRequest({ method: "post", url: "/auth/two-factor", data }, { successToast: false });
+
+export const resendTwoFactorCode = (challengeToken) =>
+  authRequest({ method: "post", url: "/auth/two-factor-otp", data: { challengeToken } });
 
 export const refreshSession = () =>
   authRequest({ method: "post", url: "/auth/refresh" }, { errorToast: false, successToast: false });
